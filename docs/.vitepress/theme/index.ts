@@ -1,10 +1,11 @@
 import DefaultTheme from 'vitepress/theme'
 import { inBrowser, type Theme } from 'vitepress'
-import { initAnalytics, trackPageview } from './analytics'
+import { trackPageview } from './analytics'
 
 import '../../../branding/theme/styles/variables.css'
 import '../../../branding/theme/styles/custom.css'
 import './styles/home.css'
+import './styles/analytics.css'
 import './themes/glitch.css'
 
 import ReposellLayout from './ReposellLayout.vue'
@@ -33,9 +34,8 @@ export default {
   Layout: ReposellLayout,
   enhanceApp({ app, router }) {
     if (inBrowser) {
-      initAnalytics()
       trackPageview()
-      router.onAfterRouteChanged = () => trackPageview()
+      router.onAfterRouteChanged = trackPageview
       window.addEventListener('popstate', () => setTimeout(trackPageview, 0))
     }
     app.component('VPButton', VPButton)
