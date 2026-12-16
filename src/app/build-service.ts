@@ -11,6 +11,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { ConfigNotFoundError, loadConfigFile } from './config-service.js';
+import { developerProfileFiles } from './developer-profile-service.js';
 import { LicenseService } from './license-service.js';
 import { detectGitInfo } from '../utils/git.js';
 import { resolveValue, type EnvSource } from '../utils/env.js';
@@ -361,6 +362,8 @@ export async function buildSite(cwd: string, options: BuildOptions = {}): Promis
     sellEnabled: evaluation.sellEnabled,
     marketplaceEnabled: evaluation.marketplaceEnabled,
   });
+
+  Object.assign(files, await developerProfileFiles(cwd, evaluation.repositorySlug));
 
   // ---- Sign when configured (spec §21); signature covers all files above.
   let signed = false;
